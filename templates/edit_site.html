@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <div class="form-container" style="margin-top: 4rem;">
+        <h2 style="margin-bottom: 2rem;">Edit Project: {{ site.name }}</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Project Name</label>
+                <input type="text" id="name" name="name" value="{{ site.name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="url">Target URL</label>
+                <input type="url" id="url" name="url" value="{{ site.url }}" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Short Description</label>
+                <textarea id="description" name="description" rows="3">{{ site.description }}</textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">Change Cover Image (Optional)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Current: {{ site.image }}</p>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn">Update Project</button>
+                <a href="{{ url_for('admin') }}" class="btn" style="background: rgba(255,255,255,0.1); color: white; text-align: center; text-decoration: none;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

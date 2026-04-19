@@ -119,6 +119,27 @@ def update_resume():
     flash('Resume updated successfully!', 'success')
     return redirect(url_for('admin'))
 
+@app.route('/admin/edit/<int:id>', methods=['GET', 'POST'])
+def edit_site(id):
+    if not is_logged_in(): return redirect(url_for('login'))
+    site = Site.query.get_or_404(id)
+    if request.method == 'POST':
+        site.name = request.form.get('name')
+        site.url = request.form.get('url')
+        site.description = request.form.get('description')
+        
+        file = request.files.get('image')
+        if file and file.filename != '':
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            site.image = filename
+            
+        db.session.commit()
+        flash('Project updated successfully!', 'success')
+        return redirect(url_for('admin'))
+    
+    return render_template('edit_site.html', site=site)
+
 @app.route('/delete/<int:id>')
 def delete(id):
     if not is_logged_in():

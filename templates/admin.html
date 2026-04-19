@@ -38,7 +38,10 @@
                         <div style="font-size: 0.8rem; color: var(--text-muted);">{{ site.url }}</div>
                     </div>
                 </div>
-                <a href="{{ url_for('delete', id=site.id) }}" class="btn btn-danger" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="return confirm('Remove this site?')">Delete</a>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="{{ url_for('edit_site', id=site.id) }}" class="btn" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem; background: var(--primary);">Edit</a>
+                    <a href="{{ url_for('delete', id=site.id) }}" class="btn btn-danger" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="return confirm('Remove this project?')">Delete</a>
+                </div>
             </div>
             {% endfor %}
             
