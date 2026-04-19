@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+    
+    <div class="form-container" style="margin: 0; max-width: 100%;">
+        <h2 style="margin-bottom: 2rem;">Add New Project</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Project Name</label>
+                <input type="text" id="name" name="name" required placeholder="e.g. My Awesome Project">
+            </div>
+            <div class="form-group">
+                <label for="url">Target URL</label>
+                <input type="url" id="url" name="url" required placeholder="https://example.com">
+            </div>
+            <div class="form-group">
+                <label for="description">Short Description</label>
+                <textarea id="description" name="description" rows="3" placeholder="Describe the website..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">Cover Image</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn">Add to Portfolio</button>
+        </form>
+    </div>
+
+    <div>
+        <h2 style="margin-bottom: 2rem;">Manage Entries</h2>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            {% for site in sites %}
+            <div style="background: var(--card-bg); padding: 1rem; border-radius: 16px; border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="{{ url_for('static', filename='uploads/' + site.image) }}" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600;">{{ site.name }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">{{ site.url }}</div>
+                    </div>
+                </div>
+                <a href="{{ url_for('delete', id=site.id) }}" class="btn btn-danger" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="return confirm('Remove this site?')">Delete</a>
+            </div>
+            {% endfor %}
+            
+            {% if not sites %}
+            <p style="color: var(--text-muted);">No entries yet.</p>
+            {% endif %}
+        </div>
+
+        <h2 style="margin-bottom: 2rem; margin-top: 4rem;">Update Profile Details</h2>
+        <div class="form-container" style="margin: 0; max-width: 100%;">
+            <form action="{{ url_for('update_resume') }}" method="POST">
+                <div class="form-group">
+                    <label for="res_name">Full Name</label>
+                    <input type="text" id="res_name" name="name" value="{{ resume.name }}" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="res_phone">Phone</label>
+                        <input type="text" id="res_phone" name="phone" value="{{ resume.phone }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="res_email">Email</label>
+                        <input type="email" id="res_email" name="email" value="{{ resume.email }}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="res_github">GitHub</label>
+                    <input type="text" id="res_github" name="github" value="{{ resume.github }}">
+                </div>
+                <div class="form-group">
+                    <label for="res_education">Education</label>
+                    <textarea id="res_education" name="education" rows="5">{{ resume.education }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="res_projects">Projects Summary</label>
+                    <textarea id="res_projects" name="projects" rows="3">{{ resume.projects }}</textarea>
+                </div>
+                <button type="submit" class="btn">Save Profile Changes</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Crafting Excellence</h1>
+    <p>Exploring the best of web development and creative side projects. Built with passion, designed for impact.</p>
+</section>
+
+<div class="container">
+    <div class="sites-grid">
+        {% for site in sites %}
+        <div class="site-card">
+            <img src="{{ url_for('static', filename='uploads/' + site.image) }}" alt="{{ site.name }}" class="card-image">
+            <div class="card-content">
+                <h3>{{ site.name }}</h3>
+                <p>{{ site.description }}</p>
+                <a href="{{ site.url }}" target="_blank" class="card-link">Visit Website</a>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not sites %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted);">
+            <p>No projects added yet. Login as admin to start building your portfolio.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
